@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QaytaOnde</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4fbf8;
+      --surface: #ffffff;
+      --surface-soft: #f5f9f6;
+      --primary: #166942;
+      --primary-soft: #1f8c64;
+      --accent: #f4b61b;      --gold: #f4b61b;
+      --white: #ffffff;
+      --green-dark: #125934;      --text: #142b23;
+      --muted: #50605c;
+      --border: rgba(22,105,66,0.12);
+      font-family: 'DM Sans', Inter, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, rgba(36,137,80,0.08), transparent 30%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .page {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 18px 22px;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(22,105,66,0.08);
+      border-radius: 22px;
+      position: sticky;
+      top: 16px;
+      margin-bottom: 24px;
+      z-index: 10;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .nav-brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(22,105,66,0.18), rgba(245,249,246,0.95));
+      border-radius: 32px;
+      padding: 52px 42px;
+      display: grid;
+      gap: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(244,182,27,0.16);
+      top: -120px;
+      right: -100px;
+    }
+
+    .hero .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(22,105,66,0.12);
+      font-weight: 700;
+      color: var(--primary);
+      width: fit-content;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .hero p {
+      max-width: 740px;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .button,
+    .button-secondary {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .button {
+      background: var(--primary);
+      color: white;
+    }
+
+    .button:hover { transform: translateY(-2px); background: var(--primary-soft); }
+
+    .button-secondary {
+      background: white;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .button-secondary:hover { transform: translateY(-2px); background: var(--surface-soft); }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(16px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .hero h1,
+    .hero p,
+    .hero-actions,
+    .hero-notes {
+      animation: floatUp 0.75s ease both;
+    }
+
+    .hero-actions { animation-delay: 0.1s; }
+    .hero-notes { animation-delay: 0.15s; }
+
+    .hero-notes {
+      display: grid;
+      gap: 14px;
+      max-width: 860px;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      background: white;
+      border: 1px solid rgba(22,105,66,0.12);
+      border-radius: 18px;
+      padding: 16px 20px;
+      color: var(--muted);
+    }
+
+    section {
+      margin-top: 32px;
+      padding: 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 28px 60px rgba(16, 66, 42, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    h2 small {
+      display: block;
+      margin-top: 10px;
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    h1, h2, h3 {
+      font-family: 'DM Serif Display', serif;
+    }
+
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+    }
+
+    .section-intro {
+      margin-top: 12px;
+      color: var(--muted);
+      max-width: 720px;
+      line-height: 1.75;
+      font-size: 1rem;
+    }
+
+    .split-grid {
+      display: grid;
+      gap: 26px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 28px;
+    }
+
+    .step-card,
+    .stat-card,
+    .waste-card,
+    .partner-card {
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .step-card h3,
+    .stat-card h3,
+    .waste-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .step-card p,
+    .waste-card p,
+    .partner-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .step-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: rgba(22,105,66,0.08);
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+    }
+
+    .waste-list,
+    .rewards-list,
+    .features-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .waste-list li,
+    .rewards-list li,
+    .features-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: white;
+      border: 1px solid rgba(22,105,66,0.08);
+      font-weight: 500;
+      color: var(--text);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      will-change: transform, background-color;
+    }
+
+    .waste-list li:hover,
+    .rewards-list li:hover,
+    .features-list li:hover {
+      transform: translateY(-2px);
+      background: rgba(22,105,66,0.08);
+      border-color: rgba(22,105,66,0.16);
+    }
+
+    .partners-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .partners-grid,
+    .rewards-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 32px;
+    }
+
+    .partner-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 24px;
+      border-radius: 24px;
+      background: white;
+      border: 1px solid rgba(22,105,66,0.12);
+      box-shadow: 0 18px 35px rgba(16, 66, 42, 0.05);
+    }
+
+    .partner-name {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .partner-desc {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .partner-link {
+      margin-top: 12px;
+      display: inline-flex;
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .partner-link:hover {
+      color: var(--primary-soft);
+    }
+
+    .coin-rate {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 32px 0 0;
+    }
+
+    .coin-rate-item {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: white;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .coin-rate-num {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .coin-rate-label {
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    .reward-item {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      text-align: center;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .reward-item:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.24);
+      color: #fff5d8;
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .reward-item:hover .reward-desc {
+      color: rgba(255,255,255,1);
+    }
+
+    .reward-coins {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .reward-desc {
+      margin: 0;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.75;
+    }
+
+    .map-frame {
+      width: 100%;
+      min-height: 420px;
+      border: 0;
+      border-radius: 24px;
+      margin-top: 24px;
+      box-shadow: 0 18px 45px rgba(16, 66, 42, 0.08);
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-note {
+      color: var(--muted);
+      margin-top: 18px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .partner-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 24px;
+    }
+
+    .partner-card {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 24px;
+      border-radius: 24px;
+      background: white;
+      border: 1px solid rgba(22,105,66,0.12);
+      box-shadow: 0 18px 40px rgba(16, 66, 42, 0.06);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .partner-card:hover {
+      transform: translateY(-6px);
+      background: rgba(22,105,66,0.06);
+      border-color: rgba(22,105,66,0.2);
+    }
+
+    .partner-card:hover .partner-name,
+    .partner-card:hover .partner-desc,
+    .partner-card:hover .partner-link {
+      color: var(--primary);
+    }
+
+    .partner-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(22,105,66,0.1);
+      font-size: 1.45rem;
+    }
+
+    .team-grid {
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 28px;
+    }
+
+    .team-card {
+      background: var(--surface-soft);
+      border: 1px solid rgba(22,105,66,0.08);
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(16, 66, 42, 0.12);
+    }
+
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      margin: 0 auto 14px;
+      font-weight: 700;
+    }
+
+    .team-name {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .team-role {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .contact-card {
+      margin-top: 32px;
+      display: grid;
+      gap: 22px;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 28px;
+      border-radius: 26px;
+      background: rgba(22,105,66,0.08);
+      border: 1px solid rgba(22,105,66,0.12);
+    }
+
+    .contact-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .contact-card .button {
+      padding: 14px 26px;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .split-grid,
+      .grid-3,
+      .partner-grid,
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav { flex-direction: column; align-items: stretch; }
+      .hero { padding: 38px 24px; }
+      .hero h1 { font-size: 2.6rem; }
+      .hero-actions { justify-content: center; }
+      .nav-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav>
+      <a href="#home" class="nav-brand">♻️ QaytaOnde </a>
+      <ul class="nav-links">
+        <li><a href="#how-it-works">Қалай жұмыс істейді</a></li>
+        <li><a href="#accepted">Қабылданады</a></li>
+        <li><a href="#map">Нүктелер</a></li>
+        <li><a href="#rewards">Ұпай жүйесі</a></li>
+        <li><a href="#profile">Жеке кабинет</a></li>
+        <li><a href="#contact">Команда</a></li>
+      </ul>
+    </nav>
+
+    <section id="home" class="hero">
+      <span class="eyebrow">QaytaOnde</span>
+      <h1>Қоқысты тапсыр — ұпай жина — қаланы бірге өзгерт</h1>
+      <p>Алматыдағы қайта өңдеу нүктелерін картадан тауып, қоқысты сұрыптап тапсырып, EcoPoints жинаңыз. Әрбір әрекетіңіз — таза қалаға қадам.</p>
+      <div class="hero-actions">
+        <a href="#map" class="button">📍 Жақын нүктені табу</a>
+        <a href="#rewards" class="button-secondary">🎁 Ұпай жүйесі қалай жұмыс істейді?</a>
+      </div>
+      <div class="hero-notes">
+        <div class="hero-note">Жылдам, ашық және пайдалы экожүйе.</div>
+        <div class="hero-note">EcoPoints жинап, шараларға қатысыңыз.</div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="card">
+      <h2>Қалай жұмыс істейді?</h2>
+      <small>Барлығы өте оңай — тек 3 қадам:</small>
+      <div class="split-grid">
+        <div class="step-card">
+          <div class="step-icon">📦</div>
+          <h3>1. Қоқысты жина</h3>
+          <p>Пластик, қағаз, шыны немесе басқа қалдықтарды жинап, сұрыптаңыз.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">📍</div>
+          <h3>2. Нүктені таңда</h3>
+          <p>Картадан өзіңізге жақын қайта өңдеу орнын тауып, оңай әрі жылдам барыңыз.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">⭐</div>
+          <h3>3. Ұпай жина</h3>
+          <p>Қоқысты тапсыр да EcoPoints жинаңыз. Әр ұпай — экожүйеге қосылған үлес.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="accepted" class="card">
+      <h2>Қандай қалдықтар қабылданады?</h2>
+      <p class="section-intro">EcoPoints жинау үшін Алматыдағы қабылдау нүктелеріне осы қалдықтарды апарыңыз.</p>
+      <ul class="waste-list">
+        <li>♻️ Пластик</li>
+        <li>📄 Қағаз</li>
+        <li>🍾 Шыны</li>
+        <li>🥫 Металл</li>
+        <li>⚡ Электроника</li>
+      </ul>
+      <p class="footer-note">Біз бірге қалдықтарды азайтып, табиғатты қорғаймыз.</p>
+    </section>
+
+    <section id="map" class="card">
+      <h2>🗺️ Қайта өңдеу нүктелері</h2>
+      <p class="section-intro">Картадан Алматыдағы барлық қабылдау нүктелерін таба аласыз.</p>
+      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d20191.500262388504!2d76.88400405516256!3d43.23892523300145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3883698ca0d3fb0f%3A0xe4b5b90a0cf39c8b!2sAlmaty%2C%20Kazakhstan!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+      <div class="grid-3">
+        <div class="partner-card">
+          <div class="partner-icon">🏢</div>
+          <div>
+            <h3>Green Recycle Center</h3>
+            <p>Пластик, қағаз, металл қабылдайды және қайта өңдеуге жарамды материалдарды жүйелі түрде жинайды.</p>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-icon">🟢</div>
+          <div>
+            <h3>Eco Hub Almaty</h3>
+            <p>Шыны, электроника және батареяларды қабылдап, оларды қайта өңдеу желісіне жібереді.</p>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-icon">🏫</div>
+          <div>
+            <h3>Мектептердегі жинау орындары</h3>
+            <p>Студенттердің және оқушылардың қалдықтарын жинауды жеңілдететін жергілікті нүктелер.</p>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">📍 Әр нүкте туралы: қандай қалдық қабылдайды, қанша ұпай береді, жұмыс уақыты. Фильтрлер: ♻️ Пластик · 📄 Қағаз · 🍾 Шыны · 🔋 Батарея.</p>
+      <div class="button-row">
+        <a href="#accepted" class="button-secondary">Қабылданатындарды тексеру</a>
+        <a href="#contact" class="button">Командаға қосылу</a>
+      </div>
+    </section>
+
+    <div id="rewards" style="background: var(--green-dark); padding:5rem 2rem;">
+      <div class="rewards-inner fade-in">
+        <span class="section-tag">Green Coins</span>
+        <h2 class="section-title" style="color:white;">Сіздің <em style="color:var(--gold);">жасыл валютаңыз</em></h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.6);">Әр сүйек — балл. Әр балл — марапат. Жасыл іс — пайдаға айналады.</p>
+        <div class="coin-rate">
+          <div class="coin-rate-item">
+            <div class="coin-rate-num">10</div>
+            <div class="coin-rate-label">Coin / кг пластик</div>
+          </div>
+          <div class="coin-rate-item">
+            <div class="coin-rate-num">5</div>
+            <div class="coin-rate-label">Coin / кг қағаз</div>
+          </div>
+          <div class="coin-rate-item">
+            <div class="coin-rate-num">+50</div>
+            <div class="coin-rate-label">Бонус — аптаның белсендісі</div>
+          </div>
+        </div>
+        <div class="rewards-grid">
+          <div class="reward-item">
+            <div class="reward-coins">50 ☕</div>
+            <div class="reward-desc">Кампус кофесіне жеңілдік</div>
+          </div>
+          <div class="reward-item">
+            <div class="reward-coins">100 📚</div>
+            <div class="reward-desc">Кітапхана мерзімін ұзарту</div>
+          </div>
+          <div class="reward-item">
+            <div class="reward-coins">200 🎽</div>
+            <div class="reward-desc">EcoCircle брендті сувенир</div>
+          </div>
+          <div class="reward-item">
+            <div class="reward-coins">500 🏆</div>
+            <div class="reward-desc">Семестрдің «Эко-чемпионы» атағы</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="partners" style="background:var(--white); padding:5rem 2rem;">
+      <div class="partners-inner">
+        <span class="section-tag">Серіктестер</span>
+        <h2 class="section-title">Біздің <em>серіктестер</em></h2>
+        <p class="section-desc">EcoCircle жалғыз емес — бізбен бірге жасыл болашақ жасайтындар бар.</p>
+        <div class="partners-grid fade-in">
+          <div class="partner-card">
+            <div class="partner-icon">🏭</div>
+            <div>
+              <div class="partner-name">Қайта өңдеу серіктесі</div>
+              <p class="partner-desc">Жиналған вторсырьені тұрақты негізде қабылдайды және өңдейді. Пластик пен қағаз — жаңа өнімге айналады.</p>
+              <a href="#" class="partner-link">Толығырақ →</a>
+            </div>
+          </div>
+          <div class="partner-card">
+            <div class="partner-icon">🏛</div>
+            <div>
+              <div class="partner-name">KBTU ESG бағдарламасы</div>
+              <p class="partner-desc">Университет басшылығы студент инициативаларын қолдайды. ESG принциптері — KBTU стратегиясының бөлігі.</p>
+              <a href="https://kbtu.edu.kz/ru/ob-universitete/esg-printsipy-v-kbtu" target="_blank" class="partner-link">kbtu.edu.kz/esg →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="profile" class="card">
+      <h2>👤 Жеке кабинет</h2>
+      <p class="section-intro">Сіздің экологиялық профиліңіз бақыланады және барлық маңызды деректер бір жерде сақталады.</p>
+      <ul class="features-list">
+        <li>Ұпай балансы</li>
+        <li>Тапсырылған қоқыс тарихы</li>
+        <li>Деңгейіңіз</li>
+        <li>QR-код арқылы тіркелу</li>
+      </ul>
+      <p class="footer-note">Барлық әрекетіңіз бір жерде — қаланың жасыл өзгерісіне қосқан үлесіңізді көріңіз.</p>
+    </section>
+
+    <section id="contact" class="card fade-in">
+      <span class="section-tag">Команда</span>
+      <h2>Бізді <em>таныңыз</em></h2>
+      <p class="section-intro">KBTU студенттері — жасыл болашақ жасаушылар.</p>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar" style="background:#1e8f26;">А</div>
+          <div class="team-name">Аққу</div>
+          <div class="team-role">Стратегия · Сайт</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:#2d6a35;">Д</div>
+          <div class="team-name">Даулет</div>
+          <div class="team-role">IT · Әзірлеу</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:#4a9e55;">Д</div>
+          <div class="team-name">Алтынгүл</div>
+          <div class="team-role">Қаржы · Монетизация</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:#c9a84c; color:#1a3a1f;">Б</div>
+          <div class="team-name">Дильяра</div>
+          <div class="team-role">IT · Дизайн</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:#3a6b40;">Н</div>
+          <div class="team-name">Ақниет</div>
+          <div class="team-role">IT · Әзірлеу</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background:#c9a84c; color:#1a3a1f;">Б</div>
+          <div class="team-name">Ерлан</div>
+          <div class="team-role">IT · Дизайн</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div>
+          <h3>Бізбен хабарласыңыз</h3>
+          <p>📧 qaytaonde@kbtu.edu.kz<br>📸 @qaytaonde_kbtu</p>
+        </div>
+        <a href="mailto:qaytaonde@kbtu.edu.kz" class="button">Хат жазу →</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 QaytaOnde Almaty — Алматы үшін таза және жасыл болашақ.
+    </footer>
+  </main>
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
